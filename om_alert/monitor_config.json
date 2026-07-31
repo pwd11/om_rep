@@ -1,0 +1,24 @@
+{
+  "_description": "监控配置 — 声明需要监控的表及其测试规格",
+  "tables": [
+    {
+      "fqn": "hive-test.default.default.test_ods_trade",
+      "display_name": "交易数据表",
+      "tests": [
+        {
+          "type": "tableRowCountToBeBetween",
+          "entity_type": "TABLE",
+          "params": { "minValue": 1, "maxValue": 2 },
+          "description": "行数在合理范围内"
+        },
+        {
+          "type": "columnValuesToBeBetween",
+          "entity_type": "COLUMN",
+          "column": "qty",
+          "params": { "minValue": 0 },
+          "description": "当前数量不为负数"
+        }
+      ]
+    }
+  ]
+}
